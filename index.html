@@ -3,28 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>INV Systems — Digital Solutions for Business</title>
-
     <meta name="description" content="INV Systems builds simple digital solutions for businesses. Websites, web applications, automation, AI, integrations and internal systems.">
-    <meta name="robots" content="index, follow">
-
-    <link rel="canonical" href="https://inv-systems.com/">
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="INV Systems — Digital Solutions for Business">
-    <meta property="og:description" content="We simplify complexity. Websites, web applications, automation, AI, integrations and internal systems.">
-    <meta property="og:url" content="https://inv-systems.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="INV Systems">
-    <meta property="og:image" content="https://inv-systems.com/assets/images/og-image.jpg">
-
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="INV Systems — Digital Solutions for Business">
-    <meta name="twitter:description" content="We simplify complexity. Digital solutions for businesses.">
-    <meta name="twitter:image" content="https://inv-systems.com/assets/images/og-image.jpg">
-
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="./assets/images/favicon.png" type="image/x-icon">
 </head>
@@ -32,7 +12,7 @@
 
     <header class="header">
         <div class="container main-nav">
-            <a href="#hero" class="logo">
+            <a href="index.html" class="logo">
                 <img src="./assets/images/logo.png" alt="INV">
             </a>
             <button class="menu-button">Menu</button>
@@ -41,21 +21,20 @@
 
     <div class="menu-overlay">
         <div class="menu-header">
-            <a href="#hero" class="logo">
+            <a href="index.html" class="logo">
                 <img src="./assets/images/logo.png" alt="INV">
             </a>
             <button class="menu-close">Close</button>
         </div>
+        <nav class="menu-nav">
+            <a href="index.html">01 — Home</a>
+            <a href="work.html">02 — Work</a>
+            <a href="systems.html">03 — Systems</a>
+            <a href="pricing.html">04 — Pricing</a>
+            <a href="contact.html">05 — Contact</a>
+        </nav>
+    </div>
 
-    <nav class="menu-nav">
-        <a href="#philosophy">01 — Philosophy</a>
-        <a href="#work">02 — Work</a>
-        <a href="#systems">03 — Systems</a>
-        <a href="#inv">04 — INV</a>
-        <a href="#contact">05 — Contact</a>
-    </nav>
-
-</div>
     <section id="hero">
         <div class="container hero-content">
             <h1 class="main-text">
@@ -70,76 +49,23 @@
     </section>
 
     <section id="philosophy">
-     <h2 class="phi" >01-PHILOSOPHY</h2>
-        <div class="big-text">
-            Complexity is everywhere. <br>
-            We believe it doesn’t have to be
-        </div>
-
-        <div class="small-text">
-            We understand the problem, <br>
-            remove what doesn’t matter, <br>
-            and build what does
-        </div>
-    </section>
-    <section id="work">
         <div class="container">
-            <h2 class="phi">02 — WORK</h2>
-
-            <div class="work-slider">
-                <div class="work-image">
-                    <img id="work-image" src="./assets/images/wib.png" alt="Academy Project">
-                </div>
-
-                <div class="work-info">
-                    <div class="work-text">
-                        <h3 id="work-title">Academy</h3>
-                        <p id="work-description">
-                            A simple website for russian speaking academy.
-                        </p>
-                    </div>
-
-                    <div class="work-controls">
-                        <span id="work-counter">01 / 03</span>
-
-                        <div class="work-arrows">
-                            <button id="work-prev" aria-label="Previous project">←</button>
-                            <button id="work-next" aria-label="Next project">→</button>
-                        </div>
-
-                        <a id="work-link" href="https://wisdom-is-building.vercel.app/" target="_blank" rel="noopener">
-                            View project →
-                        </a>
-                    </div>
-                </div>
+            <h2 class="phi">01 — PHILOSOPHY</h2>
+            <div class="big-text">
+                Complexity is everywhere. <br>
+                We believe it doesn’t have to be
             </div>
-        </div>
-    </section>
-
-    <section id="systems">
-        <div class="container">
-            <h2 class="phi">03 — SYSTEMS</h2>
-            <div class="list-block">
-                <div class="services">
-                    Web sites <br>
-                    Web applications <br>
-                    Automation <br>
-                    AI <br>
-                    Integrations <br>
-                    UX / UI
-                </div>
-                <div class="text">
-                    WE BUILD WHAT <br>
-                    YOUR BUSINESS <br>
-                    ACTUALLY NEEDS
-                </div>
+            <div class="small-text">
+                We understand the problem, <br>
+                remove what doesn’t matter, <br>
+                and build what does
             </div>
         </div>
     </section>
 
     <section id="inv">
         <div class="container">
-            <h2 class="phi">04 — INV</h2>
+            <h2 class="phi">02 — INV</h2>
             <div class="idea-block">
                 <div class="main-idea">UNDERSTAND → SIMPLIFY → BUILD</div>
                 <div class="prinzip">We don't explain. We demonstrate.</div>
@@ -148,12 +74,14 @@
         </div>
     </section>
 
-    <section id="contact">
+    <section id="contact-preview">
         <div class="container">
-            <h2 class="phi">05 — CONTACT</h2>
             <div class="contact-cta">
-                <h3 class="cta">Something complex? Let's simplify!</h3>
-                <a href="booking.html" class="contact-form">let's talk →</a>
+                <h3 class="cta">Ready to build something simple?</h3>
+                <div class="cta-buttons">
+                    <a href="pricing.html" class="btn-secondary">View Pricing</a>
+                    <a href="contact.html" class="contact-form">Let's talk →</a>
+                </div>
             </div>
         </div>
     </section>
@@ -161,7 +89,7 @@
     <footer>
         <div class="container footer-content">
             <span class="copyright">© 2026 INV</span>
-            <a href="#" class="privacy">Privacy</a>
+            <a href="privacy.html" class="privacy">Privacy</a>
         </div>
     </footer>
 
