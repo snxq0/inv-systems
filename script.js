@@ -41,19 +41,11 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.style.overflow = "";
     }
 
-    if (menuButton) {
-        menuButton.addEventListener("click", openMenu);
-    }
+    if (menuButton) menuButton.addEventListener("click", openMenu);
+    if (menuClose) menuClose.addEventListener("click", closeMenu);
+    menuLinks.forEach((link) => link.addEventListener("click", closeMenu));
 
-    if (menuClose) {
-        menuClose.addEventListener("click", closeMenu);
-    }
-
-    menuLinks.forEach((link) => {
-        link.addEventListener("click", closeMenu);
-    });
-
-    // Слайдер проектов (работает только там, где есть элементы слайдера)
+    // Слайдер проектов
     let currentProject = 0;
 
     const workImage = document.querySelector("#work-image");
@@ -109,6 +101,69 @@ document.addEventListener("DOMContentLoaded", () => {
         showProject(currentProject);
     }
 
+    // Отправка формы на API
+    const contactForm = document.querySelector("#contactForm");
+    const formStatus = document.querySelector("#formStatus");
+
+    if (contactForm) {
+        contactForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.textContent;
+
+            // Собираем данные по атрибутам name
+            const formData = new FormData(contactForm);
+            const payload = {
+                name: formData.get("name")?.trim(),
+                email: formData.get("email")?.trim(),
+                company: formData.get("company")?.trim() || "",
+                service: formData.get("service"),
+                message: formData.get("message")?.trim()
+            };
+
+            // Блокируем кнопку на время отправки
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending...";
+            if (formStatus) {
+                formStatus.textContent = "";
+                formStatus.className = "form-status";
+            }
+
+            try {
+                // ЗАМЕНИ '/api/booking' НА СВОЙ ПУТЬ К ФАЙЛУ В ПАПКЕ /api/, ЕСЛИ ОН НАЗЫВАЕТСЯ ИНАЧЕ
+                const response = await fetch("/api/booking", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    contactForm.reset();
+                    if (formStatus) {
+                        formStatus.textContent = "Request sent. We will get back to you within 24 hours.";
+                        formStatus.classList.add("success");
+                    }
+                } else {
+                    throw new Error(result.message || "Failed to send request");
+                }
+            } catch (error) {
+                console.error("Form submission error:", error);
+                if (formStatus) {
+                    formStatus.textContent = "Something went wrong. Please try again later.";
+                    formStatus.classList.add("error");
+                }
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            }
+        });
+    }
+
     // Анимация появления секций при скролле
     const animatedElements = document.querySelectorAll(
         "#philosophy, #work, #systems, #inv, #contact, .page-top"
@@ -124,9 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 });
             },
-            {
-                threshold: 0.15
-            }
+            { threshold: 0.15 }
         );
 
         animatedElements.forEach((element) => {

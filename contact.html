@@ -43,17 +43,19 @@
                 </div>
 
                 <form class="simple-form" id="contactForm">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                    <select required>
-                        <option value="" disabled selected>Select Service</option>
-                        <option value="website">Web Site</option>
-                        <option value="webapp">Web Application</option>
-                        <option value="ai">AI & Automation</option>
-                        <option value="other">Other</option>
-                    </select>
-                    <textarea rows="4" placeholder="Project details..." required></textarea>
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <input type="text" name="company" placeholder="Company (Optional)">
+                        <select name="service" required>
+                            <option value="" disabled selected>Select Service</option>
+                            <option value="Web Site">Web Site</option>
+                            <option value="Web Application">Web Application</option>
+                            <option value="AI & Automation">AI & Automation</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    <textarea name="message" rows="4" placeholder="Project details..." required></textarea>
                     <button type="submit" class="contact-form">Send Request →</button>
+                    <p id="formStatus" class="form-status"></p>
                 </form>
             </div>
         </div>
